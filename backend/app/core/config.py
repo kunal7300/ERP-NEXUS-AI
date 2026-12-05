@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -7,3 +8,4 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://nexus:nexus@localhost:5432/nexus"
     cors_origins: list[str] = ["http://localhost:3000"]
+    session_minutes: int = Field(default=60, ge=1, le=1440)

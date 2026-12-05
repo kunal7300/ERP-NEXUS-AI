@@ -20,6 +20,8 @@ services:
   backend:
     build: ./backend
     environment:
+      APP_ENV: ${APP_ENV:-development}
+      SESSION_MINUTES: ${SESSION_MINUTES:-60}
       DATABASE_URL: postgresql+psycopg://nexus:${POSTGRES_PASSWORD:-nexus}@postgres:5432/nexus
       ERP_BASE_URL: http://mock-erp:8001
     depends_on:

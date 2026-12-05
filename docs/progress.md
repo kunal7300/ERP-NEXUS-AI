@@ -12,5 +12,15 @@ Principal files include mock-erp/app/business_logic.py, seed.py, store.py, main.
 
 Both Python suites emitted a Starlette TestClient deprecation warning for HTTPX. Ruff lint and formatting checks passed for both services.
 
+## Phase 2 · Backend foundation
+
+Verified on PostgreSQL 18. Alembic revision 0001 creates the 13 specified business tables and a workspace-bound login session table. Composite foreign keys scope references to the owning workspace. Bearer sessions store token digests, expire, and can be revoked. Local demo accounts use independently generated passwords and scrypt hashes.
+
+The analyzer API now supports login, identity, logout, paginated change requests, creation, retrieval and revision-checked editing. Status transitions run inside the calling operation's transaction. Editing an eligible request invalidates simulation and approval evidence and writes an audit event. Active execution and terminal changes cannot be edited. The approval and execution operations themselves are scheduled for Phase 7.
+
+All 16 backend tests passed, including a migration upgrade/downgrade/upgrade round trip in an isolated schema, schema drift check, workspace isolation at both API and database layers, role restrictions, expiration, logout, competing edits, lifecycle failure paths and approved-revision invalidation. Ruff lint and formatting passed. The test client emitted its existing HTTPX deprecation warning. The rebuilt local Compose backend migrated to 0001, seeded four accounts and accepted a live engineer login, draft creation, revision update and logout.
+
+Principal files include backend/alembic/versions/0001_workspace_foundation.py, backend/app/models.py, api.py, services/auth.py, services/changes.py, scripts/seed_demo.py and tests/test_foundation.py. README.md documents account setup and API use.
+
 ## Remaining work
-Phases 2–12 are pending. The next milestone introduces the analyzer persistence model, migrations, identity and workspace isolation. The production ERP adapter, analysis orchestration and human approval workflow belong to later phases. The mock ERP is for local synthetic data only.
+Phases 3–12 are pending. Phase 3 adds the ERP integration layer and metadata synchronization. The workspace UI currently shows readiness. Authenticated change requests are available in the analyzer API console.
