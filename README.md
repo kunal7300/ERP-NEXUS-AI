@@ -25,3 +25,5 @@ From mock-erp run `python -m uvicorn app.main:app --port 8001` using the develop
 Rates are fictional. The demo closes the posted invoice period through its latest invoice date. It rejects earlier or same-day configuration changes. Financial reports distinguish posted totals from projections. The local mock service has no authentication and Compose binds its published port to loopback.
 
 Run `python -m pytest -q` from mock-erp to exercise the mock API. Run the two Python suites separately because each service has its own app package.
+
+If another local PostgreSQL instance already uses port 5432, put `POSTGRES_PORT=55438` in a repository-root .env file before starting Compose. Container services use the internal port 5432. A native analyzer connecting to that container must use port 55438 in DATABASE_URL.
