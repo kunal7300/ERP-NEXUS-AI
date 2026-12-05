@@ -1,0 +1,5 @@
+fastapi>=0.119,<1
+uvicorn>=0.37,<1
+SQLAlchemy>=2,<3
+psycopg[binary]>=3.2,<4
+pydantic-settings>=2.10,<3
